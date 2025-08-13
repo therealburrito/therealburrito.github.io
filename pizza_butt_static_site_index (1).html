@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pizza Butt — Coming Soon</title>
+  <meta name="description" content="Pizza Butt — one product, one glorious pizza. Coming soon. Join the waitlist." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #0f172a; /* deep navy */
+      --bg2: #1f2937; /* slate */
+      --accent: #ff6b35; /* pizza sauce */
+      --accent-dark: #d84b1b;
+      --muted: #9ca3af;
+      --card: rgba(255,255,255,0.03);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100vh;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,107,53,0.05), transparent), linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px 20px;
+    }
+    .container{
+      width:100%;
+      max-width:980px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:36px;
+      box-shadow:0 10px 40px rgba(2,6,23,0.6);
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:28px;
+      align-items:center;
+    }
+    .brand{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .logo{
+      width:92px;
+      height:92px;
+      border-radius:22px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,#fff1e6, #fff8f3);
+      box-shadow:0 8px 30px rgba(0,0,0,0.35), inset 0 -6px 18px rgba(0,0,0,0.06);
+      position:relative;
+    }
+    /* playful SVG pizza butt badge */
+    .logo svg{width:72px;height:72px}
+
+    h1{
+      margin:0 0 8px 0;
+      font-size:36px;
+      line-height:1;
+      letter-spacing:-0.02em;
+    }
+    .tag{color:var(--muted);font-weight:600;font-size:14px}
+
+    .lead{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:16px;
+      max-width:60ch;
+    }
+
+    .product-card{
+      background:var(--card);
+      border-radius:14px;
+      padding:22px;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      margin-top:24px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .product-preview{
+      width:96px;height:96px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#ffefde, #fff6f0);
+    }
+    .product-preview svg{width:68px;height:68px}
+
+    .product-meta{flex:1}
+    .product-meta h2{margin:0;font-size:20px}
+    .pill{display:inline-block;margin-top:8px;background:linear-gradient(90deg,var(--accent),var(--accent-dark));padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+
+    /* Right column (form) */
+    .card-right{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+    }
+    form{display:flex;flex-direction:column;gap:12px}
+    label{font-size:13px;color:var(--muted)}
+    input,textarea{
+      width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.02);color:#fff;font-size:15px;outline:none
+    }
+    textarea{min-height:100px;resize:vertical}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;justify-content:center;padding:12px 16px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:#111;font-weight:800;cursor:pointer;font-size:15px}
+    .muted{color:var(--muted);font-size:13px}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    .foot-links{display:flex;gap:12px;align-items:center}
+
+    /* responsive */
+    @media (max-width:880px){
+      .container{grid-template-columns:1fr;}
+      .brand{gap:12px}
+      .logo{width:76px;height:76px}
+    }
+
+    /* small animation for the pizza (subtle wobble) */
+    @keyframes bob {0%{transform:translateY(0)}50%{transform:translateY(-4px)}100%{transform:translateY(0)}}
+    .logo{animation:bob 4s ease-in-out infinite}
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <div>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <!-- fun little pizza-butt SVG -->
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- pizza circle -->
+            <circle cx="60" cy="60" r="42" fill="#ffd7a6" stroke="#ffb37a" stroke-width="4" />
+            <!-- pepperoni -->
+            <circle cx="46" cy="52" r="6" fill="#d44" />
+            <circle cx="74" cy="48" r="6" fill="#d44" />
+            <circle cx="62" cy="74" r="6" fill="#d44" />
+            <!-- cheeks (two round slices to suggest a butt) -->
+            <ellipse cx="44" cy="72" rx="12" ry="10" fill="#ffefde" opacity="0.6" />
+            <ellipse cx="76" cy="72" rx="12" ry="10" fill="#ffefde" opacity="0.6" />
+            <!-- little shine -->
+            <path d="M78 36c-6 2-12 0-16-4" stroke="#fff" stroke-opacity="0.6" stroke-width="3" fill="none" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <h1>Pizza Butt</h1>
+          <div class="tag">One product. One glorious pizza. Coming soon.</div>
+        </div>
+      </div>
+
+      <p class="lead">We made a single, focused thing: the Pizza Butt. Stick it then lick it, arriving soon. Sign up to be first in line.</p>
+
+      <div class="product-card" aria-labelledby="product-title">
+        <div class="product-preview" aria-hidden="true">
+          <!-- larger pizza svg -->
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="46" fill="#ffd49e" stroke="#ff9a5b" stroke-width="5" />
+            <circle cx="44" cy="54" r="8" fill="#d23" />
+            <circle cx="76" cy="50" r="8" fill="#d23" />
+            <circle cx="60" cy="78" r="8" fill="#d23" />
+          </svg>
+        </div>
+        <div class="product-meta">
+          <h2 id="product-title">Pizza Butt</h2>
+          <div class="pill">Coming Soon</div>
+          <p class="muted" style="margin-top:10px">Everything about this product is intentionally simple: one giant size, one recipe, infinite joy. Put your name on the waitlist and we’ll email you when we launch.</p>
+        </div>
+      </div>
+
+      <footer>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div class="muted">Made with ❤️ for people who love pizza and dildos.</div>
+          <div class="foot-links muted">Horny Babes In YOUR AREA? <a href="#" style="color:var(--accent);text-decoration:none;margin-left:8px">Contact us</a></div>
+        </div>
+      </footer>
+    </div>
+
+    <aside class="card-right" aria-label="Join the waitlist">
+      <h3 style="margin:0 0 6px 0">Join the waitlist</h3>
+      <div class="muted">Enter your details and hit <strong>Join</strong>. This will open your email app so you can send a message to our waitlist address (<code>xxcreeperfac3xx@gmail.com</code>).</div>
+
+      <form id="waitlist" onsubmit="event.preventDefault(); sendEmail();">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" placeholder="Your name (optional)" />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Anything you want to tell us — favorite toppings?" ></textarea>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:6px;align-items:center">
+          <button type="submit" class="btn">Join the Waitlist</button>
+        </div>
+      </form>
+
+      <script>
+        const targetEmail = 'xxcreeperfac3xx@gmail.com';
+        function encode(s){ return encodeURIComponent(s || ''); }
+        function sendEmail(){
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const message = document.getElementById('message').value.trim();
+          if(!email){ alert('Please enter your email address.'); return; }
+
+          const subject = encode('Pizza Butt Waitlist');
+          const bodyLines = [];
+          if(name) bodyLines.push('Name: ' + name);
+          bodyLines.push('Email: ' + email);
+          if(message) bodyLines.push('Message: ' + message);
+          bodyLines.push('\n--\nSent from the Pizza Butt waitlist form');
+          const body = encode(bodyLines.join('\n'));
+
+          // Use mailto to open the user's email client with the details prefilled.
+          // Note: this requires the user to press "Send" in their email client.
+          const mailto = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+
+          // Try to open. Some browsers may block window.location changes if popup-blockers interfere; this is the most compatible static approach.
+          window.location.href = mailto;
+
+          // Provide a tiny visual confirmation in case the mail client didn't open.
+          setTimeout(()=>{
+            const hint = document.createElement('div');
+            hint.textContent = 'If your email client did not open, copy this address: ' + targetEmail;
+            hint.className = 'muted';
+            hint.style.marginTop = '12px';
+            document.querySelector('.card-right').appendChild(hint);
+          },800);
+        }
+      </script>
+
+    </aside>
+  </div>
+</body>
+</html>
